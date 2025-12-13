@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+  <div class="container">
+    <div class="content">
+
+        <header class="header">
+            <h1 th:text="${book.id == null ? 'Add New Book' : 'Edit Book'}">Book Form</h1>
+            <p th:text="${book.id == null ? 'Fill in the details to add a new book' : 'Update the book information'}"></p>
+        </header>
+
+        <nav class="nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Books</a>
+            <a th:href="@{/magazines}">Magazines</a>
+            <a th:href="@{/discmags}">Disc Mags</a>
+            <a th:href="@{/tickets}">Tickets</a>
+        </nav>
+
+        <section class="form-card">
+            <form th:action="@{/books/save}" th:object="${book}" method="post">
+                <input type="hidden" th:field="*{book.id}" />
+
+                <div class="form-group">
+                    <label for="title">Title <span class="required">*</span></label>
+                    <input type="text" id="title" th:field="*{book.title}" required placeholder="Enter book title">
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author <span class="required">*</span></label>
+                    <input type="text" id="author" th:field="*{book.author}" required placeholder="Enter author name">
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price ($) <span class="required">*</span></label>
+                    <input type="number" id="price" th:field="*{book.price}" step="0.01" min="0" required placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="copies">Number of Copies</label>
+                    <input type="number" id="copies" th:field="*{book.copies}" min="0" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="isbn10">ISBN-10</label>
+                    <input type="text" id="isbn10" th:field="*{book.isbn10}" placeholder="Enter ISBN-10">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" th:field="*{book.description}" placeholder="Enter book description (optional)"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">
+                        <span th:text="${book != null and book.id == null ? 'Save Book' : 'Update Book'}">
+                            Save Book
+                        </span>
+                    </button>
+                    <a class="cancel" th:href="@{/books}">Cancel</a>
+                </div>
+            </form>
+        </section>
+
+    </div>
+  </div>
+
+</body>
+</html>

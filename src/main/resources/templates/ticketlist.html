@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+  <div class="container">
+    <div class="content">
+
+        <header class="header">
+            <h1>Tickets</h1>
+            <p>Browse available tickets</p>
+        </header>
+
+        <nav class="nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Books</a>
+            <a th:href="@{/magazines}">Magazines</a>
+            <a th:href="@{/discmags}">Disc Mags</a>
+            <a th:href="@{/tickets}">Tickets</a>
+        </nav>
+
+        <section class="empty-state" th:if="${tickets.isEmpty}">
+            <h2>No Tickets Found</h2>
+            <p>No tickets are currently available.</p>
+        </section>
+
+        <br>
+
+        <section class="table-wrapper" th:unless="${tickets.isEmpty}">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Product ID</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="ticket : ${tickets}">
+                    <td th:text="${ticket.id}"></td>
+                    <td th:text="${ticket.description}"></td>
+                    <td>
+                        $<span th:text="${#numbers.formatDecimal(ticket.price, 1, 2)}"></span>
+                    </td>
+                    <td th:text="${ticket.productId}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+  </div>
+
+</body>
+</html>

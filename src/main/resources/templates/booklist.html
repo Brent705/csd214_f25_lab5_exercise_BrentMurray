@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+  <div class="container">
+    <div class="content">
+
+        <header class="header">
+            <h1>Book Management</h1>
+            <p>View, search, add, edit, and delete books</p>
+        </header>
+
+        <nav class="nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Books</a>
+            <a th:href="@{/magazines}">Magazines</a>
+            <a th:href="@{/discmags}">Disc Mags</a>
+            <a th:href="@{/tickets}">Tickets</a>
+        </nav>
+
+        <section class="list-actions">
+            <form class="search-form" th:action="@{/books/search}" method="get">
+                <input
+                        type="text"
+                        name="author"
+                        placeholder="Search by author name..."
+                        required>
+                <button type="submit">Search</button>
+            </form>
+
+            <a class="primary-action" th:href="@{/books/add}">
+                + Add New Book
+            </a>
+        </section>
+
+        <div class="search-info" th:if="${searchAuthor}">
+            Showing results for author:
+            <strong th:text="${searchAuthor}"></strong>
+            <a th:href="@{/books}">Clear search</a>
+        </div>
+
+        <section class="empty-state" th:if="${books.isEmpty}">
+            <h2>No Books Found</h2>
+            <p th:if="${searchAuthor}">
+                No books found for this author. Try a different search.
+            </p>
+            <p th:unless="${searchAuthor}">
+                Your book collection is empty. Add your first book to get started!
+            </p>
+            <br>
+            <a class="primary-action" th:href="@{/books/add}">
+                Add First Book
+            </a>
+        </section>
+
+        <br>
+
+        <section class="table-wrapper" th:unless="${books.isEmpty}">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th>Copies</th>
+                    <th>ISBN-10</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td>
+                        $<span th:text="${#numbers.formatDecimal(book.price, 1, 2)}"></span>
+                    </td>
+                    <td th:text="${book.copies}"></td>
+                    <td th:text="${book.isbn10}"></td>
+                    <td class="actions">
+                        <a th:href="@{/books/edit/{id}(id=${book.id})}">Edit</a>
+                        <a
+                                class="danger"
+                                th:href="@{/books/delete/{id}(id=${book.id})}"
+                                onclick="return confirm('Are you sure you want to delete this book?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+  </div>
+
+</body>
+</html>

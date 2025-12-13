@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magazine List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+  <div class="container">
+    <div class="content">
+
+        <header class="header">
+            <h1>Magazine Collection</h1>
+            <p>Browse available magazines</p>
+        </header>
+
+        <nav class="nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Books</a>
+            <a th:href="@{/magazines}">Magazines</a>
+            <a th:href="@{/discmags}">Disc Mags</a>
+            <a th:href="@{/tickets}">Tickets</a>
+        </nav>
+
+        <section class="empty-state" th:if="${magazines.isEmpty}">
+            <h2>No Magazines Found</h2>
+            <p>Your magazine collection is empty.</p>
+        </section>
+
+        <br>
+
+        <section class="table-wrapper" th:unless="${magazines.isEmpty}">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Copies</th>
+                    <th>Order Qty</th>
+                    <th>Current Issue</th>
+                    <th>ISBN-10</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="magazine : ${magazines}">
+                    <td th:text="${magazine.id}"></td>
+                    <td th:text="${magazine.title}"></td>
+                    <td>
+                        $<span th:text="${#numbers.formatDecimal(magazine.price, 1, 2)}"></span>
+                    </td>
+                    <td th:text="${magazine.copies}"></td>
+                    <td th:text="${magazine.orderQty}"></td>
+                    <td
+                            th:text="${magazine.currentIssue != null
+                            ? #dates.format(magazine.currentIssue, 'MMM dd, yyyy')
+                            : 'N/A'}">
+                    </td>
+                    <td th:text="${magazine.isbn10}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+  </div>
+
+</body>
+</html>

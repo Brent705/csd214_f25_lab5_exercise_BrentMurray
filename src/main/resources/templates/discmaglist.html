@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disc Mag List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+  <div class="container">
+    <div class="content">
+
+        <header class="header">
+            <h1>Disc Mag Collection</h1>
+            <p>Browse magazines with digital content</p>
+        </header>
+
+        <nav class="nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Books</a>
+            <a th:href="@{/magazines}">Magazines</a>
+            <a th:href="@{/discmags}">Disc Mags</a>
+            <a th:href="@{/tickets}">Tickets</a>
+        </nav>
+
+        <section class="empty-state" th:if="${discMags.isEmpty}">
+            <h2>No Disc Mags Found</h2>
+            <p>Your disc mag collection is empty.</p>
+        </section>
+
+        <br>
+
+        <section class="table-wrapper" th:unless="${discMags.isEmpty}">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Copies</th>
+                    <th>Order Qty</th>
+                    <th>Current Issue</th>
+                    <th>Has Disc</th>
+                    <th>ISBN-10</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="discMag : ${discMags}">
+                    <td th:text="${discMag.id}"></td>
+                    <td th:text="${discMag.title}"></td>
+                    <td>
+                        $<span th:text="${#numbers.formatDecimal(discMag.price, 1, 2)}"></span>
+                    </td>
+                    <td th:text="${discMag.copies}"></td>
+                    <td th:text="${discMag.orderQty}"></td>
+                    <td
+                            th:text="${discMag.currentIssue != null
+                            ? #dates.format(discMag.currentIssue, 'MMM dd, yyyy')
+                            : 'N/A'}">
+                    </td>
+                    <td>
+                        <span
+                                th:class="${discMag.hasDisc ? 'badge badge-yes' : 'badge badge-no'}"
+                                th:text="${discMag.hasDisc ? 'Yes' : 'No'}">
+                            Yes
+                        </span>
+                    </td>
+                    <td th:text="${discMag.isbn10}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+  </div>
+
+</body>
+</html>
